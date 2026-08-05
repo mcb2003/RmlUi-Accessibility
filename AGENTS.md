@@ -54,82 +54,124 @@ with whole-tree diffing. The remaining broad passes are deliberate:
   elements are validated after updates.
 
 Snapshots are canonical retained C++ state used to compare updates and build
-short-lived `accesskit_node` objects. AccessKit C nodes are not suitable
-retained state because they are opaque builder allocations consumed by updates.
+short-lived `accesskit_node` objects. AccessKit C bindings own `accesskit_node`
+memory; snapshots are plugin-owned RAII wrappers.
 
-## Documents and Presentation
+## Documentation Standards
 
-Plugin lifecycle callbacks automatically attach and detach documents. The
-default `body` instancer creates `AccessibleElementDocument`. Custom document
-instancers must derive from it; inaccessible documents are warned about and
-skipped. Multiple visible documents in one context appear as AccessKit window
-children in RmlUi stacking order. Hiding, reordering, or closing a document
-updates only the affected topology. Context lifecycle callbacks automatically
-create and destroy the corresponding adapter state.
+All public API headers under `include/RmlUi/Accessibility/` must carry
+Doxygen-compatible documentation. The standards below govern every new or
+modified public API file.
 
-`data-a11y-presentation` is the sole presentation-mode authority. `application`
-is the default; `document` enables synthesized static text runs for browse
-navigation. There is intentionally no bridge-level mode override.
+### File-Level Documentation
 
-## Threading and Frame Order
+Every public header must open with a `@file` block that states:
 
-AccessKit action callbacks may run on a worker thread. They may only enqueue
-plain action data and invoke the host wake callback when the queue changes from
-empty to non-empty. Never touch RmlUi from those callbacks.
+- the purpose of the file;
+- thread-safety contract for all declarations within it;
+- lifetime rules for any types or handles declared in it; and
+- any preconditions that callers must satisfy before using any declaration.
 
-On the RmlUi thread, hosts must dispatch native input, call `Context::Update()`,
-drain `AccessibilityContext::ProcessPendingActions()`, perform a second context
-update when actions changed RmlUi state, and finally call
-`AccessibilityContext::Update()`. Repeat this per context. This ordering
-prevents stale native caret/selection state from overwriting an
-assistive-technology action and publishes its result in the same frame.
+Example:
 
-The wake API owns a `std::function<void(AccessibilityContext*)>`. Its argument
-is for identity/routing only and must not be dereferenced on the AccessKit
-worker thread. The callback must be thread-safe, wake-only, and non-throwing.
-
-## Build and Test
-
-```sh
-cmake --preset debug
-cmake --build --preset debug
-./build/debug/rmlui_accessibility_example
-ctest --preset debug
+```cpp
+/**
+ * @file
+ * @brief Public entry point for the rmlui-accessibility plugin.
+ *
+ * @par Thread safety
+ * All declarations in this file must be called from the **RmlUi main thread**
+ * (the thread that drives `Rml::Context::Update()` and
+ * `Rml::Context::Render()`).  No declaration in this file is safe to call
+ * concurrently from multiple threads without external synchronisation.
+ *
+ * @par Lifetimes
+ * `AccessibilityBridge` must outlive every `Rml::Context` that was registered
+ * with it.  Destroying the bridge while a context is still alive is undefined
+ * behaviour.
+ */
 ```
 
-The tests require Xvfb, the AT-SPI bus launcher/registry, Python GI/pytest, and
-a working Vulkan software driver. Isolate the Linux suites with:
+### Type-Level Documentation
 
-```sh
-ctest --test-dir build/debug -R '^rmlui-accessibility-atspi$' --output-on-failure
-ctest --test-dir build/debug -R '^rmlui-accessibility-orca$' --output-on-failure
+Every public `class`, `struct`, `enum`, and type alias must have a Doxygen
+block that includes:
+
+- a one-line `@brief` summary;
+- a detailed description (one or more paragraphs) explaining purpose, design
+  rationale, and any non-obvious behaviour;
+- `@par Thread safety` — per-type contract, even if it only refers to the
+  file-level contract;
+- `@par Lifetimes` — how long instances must live and what they must not
+  outlive; and
+- `@note` or `@warning` entries for any preconditions or footguns.
+
+### Method- and Function-Level Documentation
+
+Every public method or free function must have a Doxygen block that includes:
+
+- a one-line `@brief` summary;
+- a detailed description when the behaviour is non-trivial;
+- `@param` for every parameter, including its direction (`[in]`, `[out]`,
+  `[in,out]`) and lifetime expectations when the method stores a reference or
+  pointer;
+- `@return` describing the return value, including the meaning of special
+  values such as `nullptr` or `false`;
+- `@pre` for every precondition that is not enforced by the type system;
+- `@post` for observable postconditions; and
+- `@throws` / `@note` / `@warning` as appropriate.
+
+Parameters that are stored by the callee beyond the call duration must say so
+explicitly, e.g.:
+
+```cpp
+/**
+ * @param[in] wake_callback  Callable invoked on accessibility action events.
+ *                           The bridge stores this callable for its entire
+ *                           lifetime; the callable must remain valid until the
+ *                           bridge is destroyed.
+ */
 ```
 
-The private-session harness owns its Xvfb, D-Bus, AT-SPI, and D-Bus-activated
-service process groups and must tear them down before removing its runtime
-directory. Treat startup or teardown failures as regressions rather than
-silently rerunning them.
+### Enum Documentation
 
-Synchronize cross-process tests on observable accessibility state. In
-particular, an AT-SPI action is queued asynchronously through AccessKit; wait
-until its result is exposed before injecting an independent native X11 event.
-Never use arbitrary delays as a substitute for this ordering, or weaken
-semantic assertions to hide Orca or scheduling nondeterminism.
+Every enumerator must have an inline `///< brief description` comment, or a
+preceding `/** @brief … */` block when a multi-line description is needed.
 
-## Coding and Review Standards
+### Formatting Rules
 
-Use C++20, tabs in RmlUi-style library files, braces for control statements,
-`PascalCase` for types/methods, and `snake_case` for locals. Preserve the warning
-set (`-Wall -Wextra -Wpedantic -Wconversion -Wshadow`). Prefer the simplest
-readable data structure that meets measured needs. Keep platform and SDL code
-out of the plugin. Public APIs need lifetime, threading, and ownership
-documentation; non-obvious protocol workarounds need comments explaining why.
+- Use `/** … */` style for all Doxygen blocks (not `///`).
+- Place the Doxygen block immediately above the declaration it documents.
+- Do not wrap lines beyond 100 characters inside Doxygen comments.
+- Do not document implementation-detail symbols in public headers; mark them
+  `@internal` or move them to an internal header.
+- All Doxygen special commands use the `@` prefix (not `\`).
 
-Add AT-SPI coverage for observable roles, names, states, values, focus,
-relations, actions, text, selection, lifecycle, and incremental updates. Use
-Orca tests where spoken output or keyboard flow is the behavior under test.
+### What Must Be Documented
 
-Use concise imperative commit subjects matching RmlUi history. Commit one
-logical, passing unit at a time and explain accessibility protocol or ownership
-decisions in the body. Pull requests must report build/test commands,
-dependency implications, platform scope, and any manual Orca verification.
+The following categories of public symbol require documentation:
+
+| Category | Requirement |
+|---|---|
+| Public header file | `@file` block |
+| Public `class` / `struct` | Type block with `@brief`, thread safety, lifetimes |
+| Public `enum` / `enum class` | Type block + per-enumerator inline comments |
+| Public constructor / destructor | Full method block |
+| Public method | Full method block |
+| Public free function | Full method block |
+| Public type alias | Inline or preceding Doxygen comment |
+| Public data member | Inline `///<` comment |
+
+Private, protected, and `@internal` symbols do not require Doxygen comments,
+but may have them for maintainer benefit.
+
+### Verification
+
+Before marking documentation work done, verify:
+
+1. `doxygen Doxyfile` produces zero warnings for public headers.
+2. Every public symbol in `include/RmlUi/Accessibility/` has a Doxygen block
+   that satisfies the rules above.
+3. Semantics that are non-obvious from the signature (e.g. "stored for the
+   lifetime of the bridge") are stated explicitly in prose.
+4. Thread-safety and lifetime contracts are never left implicit.
