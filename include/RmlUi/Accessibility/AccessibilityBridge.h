@@ -1,3 +1,8 @@
+/**
+ * @file AccessibilityBridge.h
+ * @brief Public API declarations for AccessibilityBridge.
+ */
+
 #pragma once
 
 #include "AccessibilityContext.h"
@@ -31,6 +36,7 @@ public:
 	/// Construct and register the accessibility plugin.
 	/// Create the bridge after RmlUi initialization and before creating contexts. Keep it alive
 	/// through RmlUi shutdown so plugin lifecycle notifications can detach all accessible state.
+/** @brief AccessibilityBridge. */
 	explicit AccessibilityBridge(AccessibilityWakeCallback wake_callback = {});
 	~AccessibilityBridge() override;
 
@@ -39,9 +45,11 @@ public:
 
 	/// Register an accessibility-aware element instancer for an exact RmlUI tag.
 	/// The bridge retains the instancer for RmlUI's required lifetime.
+/** @brief RegisterElementInstancer. */
 	void RegisterElementInstancer(const String& tag, ElementInstancer& instancer);
 	/// Register the complete set of opt-in HTML-like semantic tags.
 	/// Applications may call this convenience method or register only the tags they use.
+/** @brief RegisterStandardElementSemantics. */
 	void RegisterStandardElementSemantics();
 	template <typename ElementType>
 	void RegisterElement(const String& tag)
@@ -72,8 +80,10 @@ private:
 	friend class ElementAccessibilityState;
 	friend class AccessibleElementDocument;
 
+/** @brief GetContextState. */
 	Detail::ContextAccessibilityState* GetContextState(Context& context);
 	const Detail::ContextAccessibilityState* GetContextState(const Context& context) const;
+/** @brief DetachAllContexts. */
 	void DetachAllContexts();
 	void RestoreRegisteredElementInstancers();
 

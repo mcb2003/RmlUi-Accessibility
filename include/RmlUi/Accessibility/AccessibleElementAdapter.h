@@ -1,3 +1,8 @@
+/**
+ * @file AccessibleElementAdapter.h
+ * @brief Public API declarations for AccessibleElementAdapter.
+ */
+
 #pragma once
 
 #include "ElementAccessibilityState.h"

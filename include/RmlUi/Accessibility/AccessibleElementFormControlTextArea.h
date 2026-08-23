@@ -1,3 +1,8 @@
+/**
+ * @file AccessibleElementFormControlTextArea.h
+ * @brief Public API declarations for AccessibleElementFormControlTextArea.
+ */
+
 #pragma once
 
 #include "AccessibleElementAdapter.h"
@@ -24,8 +29,10 @@ public:
 	/// Apply logical vertical caret movement to the textarea's canonical value.
 	/// Hosts should call this from their native key handler when RmlUi's widget
 	/// cannot navigate short explicit-newline layouts correctly.
+/** @brief HandleVerticalNavigation. */
 	bool HandleVerticalNavigation(int direction, bool extend_selection);
 	/// Apply line-local or document-wide Home/End movement for the same fallback.
+/** @brief HandleLineBoundaryNavigation. */
 	bool HandleLineBoundaryNavigation(bool to_end, bool extend_selection, bool whole_document);
 
 protected:

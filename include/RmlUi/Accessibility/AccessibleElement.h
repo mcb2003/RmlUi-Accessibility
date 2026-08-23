@@ -1,3 +1,8 @@
+/**
+ * @file AccessibleElement.h
+ * @brief Public API declarations for AccessibleElement.
+ */
+
 #pragma once
 
 #include "AccessibleElementAdapter.h"
@@ -42,6 +47,7 @@ class AccessibleElementDocument : public AccessibleElementAdapter<ElementDocumen
 public:
 	RMLUI_RTTI_DefineWithParent(AccessibleElementDocument, AccessibleElementAdapter<ElementDocument>)
 
+/** @brief AccessibleElementDocument. */
 	explicit AccessibleElementDocument(const String& element_tag);
 	~AccessibleElementDocument() override;
 
@@ -57,8 +63,10 @@ private:
 	friend class ElementAccessibilityState;
 	friend class Detail::ContextAccessibilityState;
 
+/** @brief RebuildAccessibilityRelations. */
 	void RebuildAccessibilityRelations();
 	void ClearAccessibilityRelations();
+/** @brief CollectChangedTextElements. */
 	void CollectChangedTextElements(Vector<Element*>& affected_elements);
 	bool CollectChangedGeometry(Vector<AccessibilityNodeId>& changed_node_ids);
 

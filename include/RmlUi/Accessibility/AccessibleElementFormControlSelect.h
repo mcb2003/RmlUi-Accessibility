@@ -1,3 +1,8 @@
+/**
+ * @file AccessibleElementFormControlSelect.h
+ * @brief Public API declarations for AccessibleElementFormControlSelect.
+ */
+
 #pragma once
 
 #include "AccessibleElementAdapter.h"
@@ -25,6 +30,7 @@ protected:
 	void OnUpdate() override;
 
 private:
+/** @brief UpdateAccessibilityState. */
 	void UpdateAccessibilityState();
 
 	String observed_value;

@@ -1,3 +1,8 @@
+/**
+ * @file ElementAccessibilityState.h
+ * @brief Public API declarations for ElementAccessibilityState.
+ */
+
 #pragma once
 
 #include "Detail/AccessibilityRole.h"
@@ -37,6 +42,7 @@ enum class AccessibilityDirtyFlag : std::uint8_t {
 
 constexpr AccessibilityDirtyFlag operator|(AccessibilityDirtyFlag lhs, AccessibilityDirtyFlag rhs)
 {
+/** @brief AccessibilityDirtyFlag. */
 	return AccessibilityDirtyFlag(std::uint8_t(lhs) | std::uint8_t(rhs));
 }
 
@@ -57,16 +63,19 @@ constexpr bool HasAnyAccessibilityDirtyFlag(AccessibilityDirtyFlag value, Access
 /// an independently owned sidecar. Its lifetime must exactly match its Element.
 class ElementAccessibilityState : private EventListener {
 public:
+/** @brief ElementAccessibilityState. */
 	explicit ElementAccessibilityState(Element& owner_element);
 	~ElementAccessibilityState();
 
 	ElementAccessibilityState(const ElementAccessibilityState&) = delete;
 	ElementAccessibilityState& operator=(const ElementAccessibilityState&) = delete;
 
+/** @brief SetDefaultRole. */
 	void SetDefaultRole(String role);
 	String GetRole() const;
 	String GetName() const;
 	String GetDescription() const;
+/** @brief GetText. */
 	String GetText(bool include_hidden = false) const;
 
 	bool HasTextSelection() const { return text_selection_initialised; }
@@ -105,9 +114,11 @@ public:
 
 	/// Coalesce the requested aspects into this context's intrusive dirty queue.
 	/// Unbound elements retain no dirty work; the next Bind builds their complete snapshot.
+/** @brief MarkDirty. */
 	void MarkDirty(AccessibilityDirtyFlag flags);
 	void InvalidateRadioGroupMembership();
 	void OnChildAdd(Element* child);
+/** @brief OnChildRemove. */
 	void OnChildRemove(Element* child);
 
 private:
@@ -116,47 +127,64 @@ private:
 	friend class DocumentAccessibilityState;
 	friend class Detail::ContextAccessibilityState;
 
+/** @brief RegisterWithOwnerDocument. */
 	void RegisterWithOwnerDocument();
 	/// Allocate and enqueue the platform identity after the state joins an attached document.
+/** @brief Bind. */
 	void Bind();
 	/// Remove platform identities, relations, and dirty linkage without destroying the element state.
+/** @brief Unbind. */
 	void Unbind();
 	void RemoveFromDirtyQueue();
 	bool IsInVisibleDocument() const;
 	bool IsIncludedInAccessibilityTree() const;
+/** @brief GetBounds. */
 	bool GetBounds(Rectanglef& bounds) const;
 	bool UpdateSnapshots(Vector<AccessibilityNodeId>& changed_node_ids);
+/** @brief BuildNodeSnapshot. */
 	Detail::NodeSnapshot BuildNodeSnapshot();
 	Detail::NodeSnapshot BuildDocumentTextRunSnapshot(AccessibilityNodeId text_run_node_id) const;
 	Detail::NodeSnapshot BuildTextRunSnapshot(
 		ElementFormControlInput& input, AccessibilityNodeId text_run_node_id) const;
 	Vector<Detail::NodeSnapshot> BuildTextRunSnapshots(
 		ElementFormControlTextArea& text_area, const Vector<AccessibilityNodeId>& node_ids) const;
+/** @brief AddRadioGroupMetadata. */
 	void AddRadioGroupMetadata(ElementFormControlInput& input, Detail::NodeSnapshot& node) const;
+/** @brief AppendSnapshotChildren. */
 	void AppendSnapshotChildren(Element& element, Vector<AccessibilityNodeId>& children) const;
+/** @brief AppendDocumentTextRunChildren. */
 	void AppendDocumentTextRunChildren(Element& element, Vector<AccessibilityNodeId>& children);
+/** @brief GetRole. */
 	static String GetRole(const Element& element);
 	Detail::AccessibilityRole GetRoleValue() const;
 	static Detail::AccessibilityRole GetRoleValue(const Element& element);
+/** @brief GetPresentationMode. */
 	static AccessibilityPresentationMode GetPresentationMode(const Element& element);
 	static String GetName(const Element& element);
+/** @brief GetDescription. */
 	static String GetDescription(const Element& element);
 	static String GetRelationText(const Element& element, AccessibilityRelationType type, bool& has_relation);
+/** @brief GetText. */
 	static String GetText(const Element& element, bool include_hidden = false);
 	static void AppendText(
 		const Element& element, const Element* name_root, String& text, bool include_hidden);
+/** @brief IsAccessibilityHidden. */
 	static bool IsAccessibilityHidden(const Element& element);
 	static bool IsInVisibleDocument(const Element& element);
 	/// Return whether this bound element currently contributes a node. Ancestor exclusion is
 	/// enforced by subtree reconciliation, so this predicate tests the element itself.
+/** @brief IsIncludedInAccessibilityTree. */
 	static bool IsIncludedInAccessibilityTree(const Element& element);
 	/// Search the supplied element and then its parents for the first currently included node.
+/** @brief FindAccessibleAncestor. */
 	static Element* FindAccessibleAncestor(Element* element);
 	/// Look up state already registered with the element's accessible owner document.
 	/// This never performs event-based discovery or registers new state.
+/** @brief Find. */
 	static ElementAccessibilityState* Find(Element& element);
 	static const ElementAccessibilityState* Find(const Element& element);
 	/// Query an adapter before it is attached to an accessible document.
+/** @brief Discover. */
 	static ElementAccessibilityState* Discover(Element& element);
 	void ProcessEvent(Event& event) override;
 

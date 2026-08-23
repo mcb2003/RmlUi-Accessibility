@@ -1,3 +1,8 @@
+/**
+ * @file AccessKitPlatformAdapter.h
+ * @brief Public API declarations for AccessKitPlatformAdapter.
+ */
+
 #pragma once
 
 namespace Rml::Detail {
@@ -14,9 +19,11 @@ public:
 	AccessKitPlatformAdapter(const AccessKitPlatformAdapter&) = delete;
 	AccessKitPlatformAdapter& operator=(const AccessKitPlatformAdapter&) = delete;
 
+/** @brief Attach. */
 	bool Attach(void* native_host = nullptr, void* native_environment = nullptr);
 	void Detach();
 	void SetWindowFocus(bool focused);
+/** @brief UpdateIfActive. */
 	void UpdateIfActive();
 	bool IsAttached() const { return adapter != nullptr; }
 
