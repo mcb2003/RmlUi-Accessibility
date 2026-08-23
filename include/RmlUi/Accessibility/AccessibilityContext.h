@@ -1,3 +1,8 @@
+/**
+ * @file AccessibilityContext.h
+ * @brief Public API declarations for AccessibilityContext.
+ */
+
 #pragma once
 
 #include <RmlUi/Core/Types.h>
@@ -19,6 +24,7 @@ enum class AccessibilityAnnouncementPriority { Polite, Assertive };
 class AccessibilityContext {
 public:
 	/// Return the RmlUi context represented by this accessibility interface.
+/** @brief GetContext. */
 	Context& GetContext() const;
 	/// Attach this context to its native platform accessibility host.
 	///
@@ -31,8 +37,10 @@ public:
 	[[nodiscard]] bool AttachPlatformHost(void* native_host, void* native_environment = nullptr);
 	/// Release the native adapter before destroying its window or view. The context may be attached
 	/// to a new host afterwards. Calling this when no host is attached has no effect.
+/** @brief DetachPlatformHost. */
 	void DetachPlatformHost();
 	/// Inform the platform adapter whether this context's physical window has input focus.
+/** @brief SetWindowFocus. */
 	void SetWindowFocus(bool focused);
 	/// Return true while assistive technology is using this context's platform adapter.
 	[[nodiscard]] bool IsActive() const;
@@ -42,8 +50,10 @@ public:
 	/// Handle queued AccessKit actions on the RmlUi thread.
 	/// Call after Context::Update(). If this returns true, update the RmlUi context once more
 	/// before calling Update() below so action-driven mutations are published immediately.
+/** @brief ProcessPendingActions. */
 	bool ProcessPendingActions();
 	/// Publish incremental accessibility changes for this context.
+/** @brief Update. */
 	void Update();
 
 	AccessibilityContext(const AccessibilityContext&) = delete;

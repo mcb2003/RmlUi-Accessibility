@@ -1,3 +1,8 @@
+/**
+ * @file application.hpp
+ * @brief Public API declarations for application.
+ */
+
 #pragma once
 
 #include <SDL3/SDL.h>
@@ -21,6 +26,7 @@
 
 class Application : private Rml::EventListener {
 public:
+/** @brief Application. */
     explicit Application(bool enable_multi_context_test = false);
     ~Application();
 
@@ -36,11 +42,13 @@ public:
 
 private:
     void ProcessEvent(Rml::Event& event) override;
+/** @brief WakeAccessibility. */
     void WakeAccessibility(Rml::AccessibilityContext* accessibility_context);
     [[nodiscard]] bool CreateWindowAndGpuDevice();
     [[nodiscard]] bool InitialiseRmlUi();
     [[nodiscard]] bool LoadExampleDocument();
     [[nodiscard]] bool LoadMultiContextTestDocument(int width, int height);
+/** @brief Shutdown. */
     void Shutdown();
 
     SDL_Window* window_ = nullptr;

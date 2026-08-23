@@ -1,3 +1,8 @@
+/**
+ * @file AccessibleElementFormControlInput.h
+ * @brief Public API declarations for AccessibleElementFormControlInput.
+ */
+
 #pragma once
 
 #include "AccessibleElementAdapter.h"

@@ -1,3 +1,8 @@
+/**
+ * @file AccessibilityRole.h
+ * @brief Public API declarations for AccessibilityRole.
+ */
+
 #pragma once
 
 #include <RmlUi/Core/StringUtilities.h>

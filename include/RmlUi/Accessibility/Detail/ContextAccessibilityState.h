@@ -1,3 +1,8 @@
+/**
+ * @file ContextAccessibilityState.h
+ * @brief Public API declarations for ContextAccessibilityState.
+ */
+
 #pragma once
 
 #include "../AccessibilityContext.h"
@@ -131,6 +136,7 @@ struct NodeSnapshot {
 
 	/// Compare only state that changes the published AccessKit node. Inactive
 	/// payloads, such as bounds while has_bounds is false, are intentionally ignored.
+/** @brief IsEquivalentTo. */
 	bool IsEquivalentTo(const NodeSnapshot& other) const;
 	accesskit_node* BuildAccessKitNode() const;
 };
@@ -175,33 +181,46 @@ public:
 	ContextAccessibilityState(ContextAccessibilityState&&) = delete;
 	ContextAccessibilityState& operator=(ContextAccessibilityState&&) = delete;
 
+/** @brief QueueDirtyElement. */
 	void QueueDirtyElement(ElementAccessibilityState& state);
 	void RemoveDirtyElement(ElementAccessibilityState& state);
+/** @brief AttachPlatformHost. */
 	bool AttachPlatformHost(void* native_host, void* native_environment);
 	void DetachPlatformHost();
+/** @brief SetWindowFocus. */
 	void SetWindowFocus(bool focused);
 	bool Announce(StringView message, AccessibilityAnnouncementPriority priority);
+/** @brief ProcessPendingActions. */
 	bool ProcessPendingActions();
 	void Update();
 	NodeSnapshot* FindNodeSnapshot(AccessibilityNodeId node_id);
+/** @brief FindNodeSnapshot. */
 	const NodeSnapshot* FindNodeSnapshot(AccessibilityNodeId node_id) const;
 	bool UpdateNodeSnapshot(NodeSnapshot node, Vector<AccessibilityNodeId>& changed_node_ids);
+/** @brief RemoveNodeSnapshot. */
 	bool RemoveNodeSnapshot(AccessibilityNodeId node_id);
 	void InitialiseAccessKit();
 	void PublishAccessKitUpdate();
+/** @brief AddDocument. */
 	void AddDocument(ElementDocument& document);
 	void RemoveDocument(ElementDocument& document);
+/** @brief FindElementByNodeId. */
 	Element* FindElementByNodeId(Element& element, AccessibilityNodeId node_id) const;
 	AccessibilityNodeId GetFocusedNodeId() const;
+/** @brief UpdateFocusedNodeId. */
 	bool UpdateFocusedNodeId();
 	void RefreshVisibleDocumentNodeIds();
 	void LogUpdate(const Vector<AccessibilityNodeId>& changed_node_ids) const;
+/** @brief BuildAccessKitInitialTree. */
 	accesskit_tree_update* BuildAccessKitInitialTree();
 	accesskit_tree_update* BuildAccessKitUpdate();
 
+/** @brief HandleAccessKitActivation. */
 	static accesskit_tree_update* HandleAccessKitActivation(void* userdata);
 	static accesskit_tree_update* HandleAccessKitUpdate(void* userdata);
+/** @brief HandleAccessKitAction. */
 	static void HandleAccessKitAction(accesskit_action_request* request, void* userdata);
+/** @brief HandleAccessKitDeactivation. */
 	static void HandleAccessKitDeactivation(void* userdata);
 
 	AccessibilityBridge& bridge;

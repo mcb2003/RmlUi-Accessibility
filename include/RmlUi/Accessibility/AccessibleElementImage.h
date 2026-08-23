@@ -1,3 +1,8 @@
+/**
+ * @file AccessibleElementImage.h
+ * @brief Public API declarations for AccessibleElementImage.
+ */
+
 #pragma once
 
 #include "AccessibleElementAdapter.h"

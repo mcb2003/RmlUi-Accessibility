@@ -1,3 +1,8 @@
+/**
+ * @file AccessibleElementSemantic.h
+ * @brief Public API declarations for AccessibleElementSemantic.
+ */
+
 #pragma once
 
 #include "AccessibleElement.h"
@@ -15,6 +20,7 @@ namespace Rml {
 class AccessibleElementForm : public AccessibleElementAdapter<ElementForm> {
 public:
 	RMLUI_RTTI_DefineWithParent(AccessibleElementForm, AccessibleElementAdapter<ElementForm>)
+/** @brief AccessibleElementForm. */
 	explicit AccessibleElementForm(const String& element_tag);
 };
 

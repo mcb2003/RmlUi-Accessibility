@@ -1,3 +1,8 @@
+/**
+ * @file AccessibleElementTabSet.h
+ * @brief Public API declarations for AccessibleElementTabSet.
+ */
+
 #pragma once
 
 #include "AccessibleElementAdapter.h"

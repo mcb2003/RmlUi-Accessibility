@@ -1,3 +1,8 @@
+/**
+ * @file DocumentAccessibilityState.h
+ * @brief Public API declarations for DocumentAccessibilityState.
+ */
+
 #pragma once
 
 #include "ElementAccessibilityState.h"
@@ -30,6 +35,7 @@ struct AccessibilityRelationLink {
 };
 
 struct AccessibilityRelationSource {
+/** @brief AccessibilityRelationSource. */
 	explicit AccessibilityRelationSource(Element& source_element);
 
 	ObserverPtr<Element> element;
@@ -84,22 +90,31 @@ private:
 	friend class ElementAccessibilityState;
 	friend class Detail::ContextAccessibilityState;
 
+/** @brief FindElementState. */
 	ElementAccessibilityState* FindElementState(Element& element);
 	const ElementAccessibilityState* FindElementState(const Element& element) const;
+/** @brief RegisterElementState. */
 	void RegisterElementState(ElementAccessibilityState& state);
 	void UnregisterElementState(ElementAccessibilityState& state);
+/** @brief TrackTextElement. */
 	void TrackTextElement(ElementText& element);
 	void UntrackTextElement(ElementText& element);
 	void InvalidateRadioGroups() { radio_groups_dirty = true; }
+/** @brief CreateRelation. */
 	void CreateRelation(AccessibilityRelationType type, Element& source, ElementAccessibilityState& target);
+/** @brief DestroyRelation. */
 	void DestroyRelation(AccessibilityRelation& relation);
 	void DestroyRelations(ElementAccessibilityState& target);
+/** @brief RemoveRelationSource. */
 	void RemoveRelationSource(Element* source_element, bool invalidate_dependents);
 	void InvalidateDependents(Element& changed_element, bool include_descendant_sources);
+/** @brief InvalidateRelationSource. */
 	void InvalidateRelationSource(AccessibilityRelationSource& source);
 	void ResolveRelations(ElementAccessibilityState& target);
+/** @brief ResolveNativeLabelRelations. */
 	void ResolveNativeLabelRelations(Element& element);
 	void BindSubtree(Element& element);
+/** @brief UnbindSubtree. */
 	void UnbindSubtree(Element& element);
 	void ReconcileAccessibleSubtree(Element& element,
 		Vector<Element*>& affected_elements, Vector<AccessibilityNodeId>& inaccessible_node_ids);

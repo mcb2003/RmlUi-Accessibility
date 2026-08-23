@@ -1,3 +1,8 @@
+/**
+ * @file AccessibleElementProgress.h
+ * @brief Public API declarations for AccessibleElementProgress.
+ */
+
 #pragma once
 
 #include "AccessibleElementAdapter.h"
