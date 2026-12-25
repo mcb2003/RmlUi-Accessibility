@@ -17,7 +17,7 @@ namespace Rml {
 
 class AccessibleElementFormControlTextArea : public AccessibleElementAdapter<ElementFormControlTextArea> {
 public:
-	RMLUI_RTTI_DefineWithParent(AccessibleElementFormControlTextArea, AccessibleElementAdapter<ElementFormControlTextArea>)
+	RMLUI_RTTI_DeclareWithParent(AccessibleElementFormControlTextArea, AccessibleElementAdapter<ElementFormControlTextArea>)
 
 	using AccessibleElementAdapter<ElementFormControlTextArea>::AccessibleElementAdapter;
 

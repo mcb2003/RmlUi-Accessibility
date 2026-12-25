@@ -13,6 +13,8 @@
 
 namespace Rml {
 
+RMLUI_RTTI_Define(AccessibleElementFormControlInput)
+
 void AccessibleElementFormControlInput::OnUpdate()
 {
 	ElementFormControlInput::OnUpdate();

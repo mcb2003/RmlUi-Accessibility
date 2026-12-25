@@ -14,7 +14,7 @@ namespace Rml {
 /// and may derive from them to add widget behavior while retaining semantics.
 class AccessibleElementForm : public AccessibleElementAdapter<ElementForm> {
 public:
-	RMLUI_RTTI_DefineWithParent(AccessibleElementForm, AccessibleElementAdapter<ElementForm>)
+	RMLUI_RTTI_DeclareWithParent(AccessibleElementForm, AccessibleElementAdapter<ElementForm>)
 	explicit AccessibleElementForm(const String& element_tag);
 };
 
@@ -23,13 +23,34 @@ namespace Detail {
 template <AccessibilityRole Role>
 class AccessibleSemanticElement : public AccessibleElement {
 public:
-	RMLUI_RTTI_DefineWithParent(AccessibleSemanticElement<Role>, AccessibleElement)
+	RMLUI_RTTI_DeclareWithParent(AccessibleSemanticElement<Role>, AccessibleElement)
 
 	explicit AccessibleSemanticElement(const String& element_tag) : AccessibleElement(element_tag)
 	{
 		SetDefaultRole(String(GetAccessibilityRoleName(Role)));
 	}
 };
+
+// RMLUI_RTTI_Define only supports non-template classes. Each specialization
+// needs its own identifier and must retain its parent's cast chain.
+template <AccessibilityRole Role>
+ClassId AccessibleSemanticElement<Role>::GetStaticClassIdentifier()
+{
+	static int id;
+	return &id;
+}
+
+template <AccessibilityRole Role>
+ClassId AccessibleSemanticElement<Role>::GetClassIdentifier() const
+{
+	return GetStaticClassIdentifier();
+}
+
+template <AccessibilityRole Role>
+bool AccessibleSemanticElement<Role>::IsClass(ClassId type_identifier) const
+{
+	return type_identifier == GetStaticClassIdentifier() || RttiParentClassType::IsClass(type_identifier);
+}
 
 } // namespace Detail
 

@@ -13,6 +13,8 @@
 
 namespace Rml {
 
+RMLUI_RTTI_Define(AccessibleElementFormControlSelect)
+
 void AccessibleElementFormControlSelect::OnUpdate()
 {
 	ElementFormControlSelect::OnUpdate();

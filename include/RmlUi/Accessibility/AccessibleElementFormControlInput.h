@@ -17,7 +17,7 @@ namespace Rml {
 
 class AccessibleElementFormControlInput : public AccessibleElementAdapter<ElementFormControlInput> {
 public:
-	RMLUI_RTTI_DefineWithParent(AccessibleElementFormControlInput, AccessibleElementAdapter<ElementFormControlInput>)
+	RMLUI_RTTI_DeclareWithParent(AccessibleElementFormControlInput, AccessibleElementAdapter<ElementFormControlInput>)
 
 	using AccessibleElementAdapter<ElementFormControlInput>::AccessibleElementAdapter;
 

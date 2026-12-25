@@ -18,6 +18,9 @@
 
 namespace Rml {
 
+RMLUI_RTTI_Define(AccessibleElement)
+RMLUI_RTTI_Define(AccessibleElementDocument)
+
 AccessibleElementDocument::AccessibleElementDocument(const String& element_tag) : AccessibleElementAdapter(element_tag)
 {
 	document_accessibility_state.RegisterElementState(accessibility_state);

@@ -4,6 +4,8 @@
 
 namespace Rml {
 
+RMLUI_RTTI_Define(AccessibleElementTabSet)
+
 void AccessibleElementTabSet::OnUpdate()
 {
 	ElementTabSet::OnUpdate();

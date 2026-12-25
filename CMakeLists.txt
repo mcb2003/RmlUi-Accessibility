@@ -80,10 +80,9 @@ endif()
 # the RmlUi API and the backend implementation in lockstep.
 CPMAddPackage(
     NAME RmlUi
-    VERSION 6.3
+    VERSION 6.4
     GITHUB_REPOSITORY mikke89/RmlUi
-    GIT_TAG 3358ef0f4a81f9686d74a81ae10acb0126610cc3
-    #GIT_SHALLOW TRUE
+    GIT_TAG c77e89e5b3e82f9eba7586b53787645da3493916
     FIND_PACKAGE_ARGUMENTS EXACT CONFIG
     OPTIONS
         "RMLUI_SAMPLES OFF"
@@ -255,6 +254,12 @@ install(DIRECTORY include/ DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
     FILES_MATCHING PATTERN "*.h"
     PATTERN "AccessibleElementImage.h" EXCLUDE
 )
+
+if(BUILD_TESTING AND PROJECT_IS_TOP_LEVEL AND NOT CMAKE_CROSSCOMPILING)
+    add_executable(rmlui_accessibility_element_types tests/accessibility/element_types.cpp)
+    target_link_libraries(rmlui_accessibility_element_types PRIVATE RmlUi::Accessibility)
+    add_test(NAME rmlui-accessibility-element-types COMMAND rmlui_accessibility_element_types)
+endif()
 
 if(BUILD_TESTING AND RMLUI_ACCESSIBILITY_BUILD_EXAMPLE AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
     find_package(Python3 COMPONENTS Interpreter REQUIRED)

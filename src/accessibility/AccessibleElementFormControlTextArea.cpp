@@ -18,6 +18,8 @@
 
 namespace Rml {
 
+RMLUI_RTTI_Define(AccessibleElementFormControlTextArea)
+
 void AccessibleElementFormControlTextArea::OnUpdate()
 {
 	ElementFormControlTextArea::OnUpdate();

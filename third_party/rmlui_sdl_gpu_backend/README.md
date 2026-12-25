@@ -2,7 +2,7 @@
 
 This directory contains the SDL3 + SDL_gpu backend copied from
 [RmlUi](https://github.com/mikke89/RmlUi) commit
-`3358ef0f4a81f9686d74a81ae10acb0126610cc3`.
+`c77e89e5b3e82f9eba7586b53787645da3493916`.
 
 The accessibility example owns the SDL callback lifecycle, window, and
 command-buffer loop in `examples/accessibility/main.cpp`. It reuses this backend's `SystemInterface_SDL`,

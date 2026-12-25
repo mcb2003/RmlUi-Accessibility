@@ -17,7 +17,7 @@ namespace Rml {
 
 class AccessibleElementFormControlSelect : public AccessibleElementAdapter<ElementFormControlSelect> {
 public:
-	RMLUI_RTTI_DefineWithParent(AccessibleElementFormControlSelect, AccessibleElementAdapter<ElementFormControlSelect>)
+	RMLUI_RTTI_DeclareWithParent(AccessibleElementFormControlSelect, AccessibleElementAdapter<ElementFormControlSelect>)
 
 	using AccessibleElementAdapter<ElementFormControlSelect>::AccessibleElementAdapter;
 

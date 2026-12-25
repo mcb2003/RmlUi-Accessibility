@@ -12,14 +12,16 @@ namespace {
 
 class MediaControlElement : public Rml::Element {
 public:
-    RMLUI_RTTI_DefineWithParent(MediaControlElement, Rml::Element)
+    RMLUI_RTTI_DeclareWithParent(MediaControlElement, Rml::Element)
 
     explicit MediaControlElement(const Rml::String& element_tag) : Element(element_tag) {}
 };
 
+RMLUI_RTTI_Define(MediaControlElement)
+
 class AccessibleMediaControl : public Rml::AccessibleElementAdapter<MediaControlElement> {
 public:
-    RMLUI_RTTI_DefineWithParent(
+    RMLUI_RTTI_DeclareWithParent(
         AccessibleMediaControl, Rml::AccessibleElementAdapter<MediaControlElement>)
 
     explicit AccessibleMediaControl(const Rml::String& element_tag) : AccessibleElementAdapter(element_tag)
@@ -28,16 +30,20 @@ public:
     }
 };
 
+RMLUI_RTTI_Define(AccessibleMediaControl)
+
 class AccessibleSearchInput : public Rml::AccessibleElementFormControlInput {
 public:
-    RMLUI_RTTI_DefineWithParent(AccessibleSearchInput, Rml::AccessibleElementFormControlInput)
+    RMLUI_RTTI_DeclareWithParent(AccessibleSearchInput, Rml::AccessibleElementFormControlInput)
 
     explicit AccessibleSearchInput(const Rml::String& element_tag) : AccessibleElementFormControlInput(element_tag) {}
 };
 
+RMLUI_RTTI_Define(AccessibleSearchInput)
+
 class DisclosureElement : public Rml::Element, public Rml::EventListener {
 public:
-    RMLUI_RTTI_DefineWithParent(DisclosureElement, Rml::Element)
+    RMLUI_RTTI_DeclareWithParent(DisclosureElement, Rml::Element)
 
     explicit DisclosureElement(const Rml::String& element_tag) : Element(element_tag) {
         SetProperty(Rml::PropertyId::TabIndex, Rml::Property(Rml::Style::TabIndex::Auto));
@@ -74,15 +80,19 @@ public:
     }
 };
 
+RMLUI_RTTI_Define(DisclosureElement)
+
 class AccessibleDisclosureElement : public Rml::AccessibleElementAdapter<DisclosureElement> {
 public:
-    RMLUI_RTTI_DefineWithParent(
+    RMLUI_RTTI_DeclareWithParent(
         AccessibleDisclosureElement, Rml::AccessibleElementAdapter<DisclosureElement>)
 
     explicit AccessibleDisclosureElement(const Rml::String& element_tag) : AccessibleElementAdapter(element_tag) {
         SetAccessibilityRole("disclosure-triangle");
     }
 };
+
+RMLUI_RTTI_Define(AccessibleDisclosureElement)
 
 constexpr auto hello_world_document = R"RML(
 <rml>

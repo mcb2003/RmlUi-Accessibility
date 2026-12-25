@@ -30,7 +30,7 @@ enum class AccessibilityPresentationMode { Application, Document };
 /// not require the behavior of a more specialized RmlUi element type.
 class AccessibleElement : public AccessibleElementAdapter<Element> {
 public:
-	RMLUI_RTTI_DefineWithParent(AccessibleElement, AccessibleElementAdapter<Element>)
+	RMLUI_RTTI_DeclareWithParent(AccessibleElement, AccessibleElementAdapter<Element>)
 
 	using AccessibleElementAdapter<Element>::AccessibleElementAdapter;
 };
@@ -40,7 +40,7 @@ public:
 /// automatic lifecycle tracking and document-local reconciliation.
 class AccessibleElementDocument : public AccessibleElementAdapter<ElementDocument> {
 public:
-	RMLUI_RTTI_DefineWithParent(AccessibleElementDocument, AccessibleElementAdapter<ElementDocument>)
+	RMLUI_RTTI_DeclareWithParent(AccessibleElementDocument, AccessibleElementAdapter<ElementDocument>)
 
 	explicit AccessibleElementDocument(const String& element_tag);
 	~AccessibleElementDocument() override;

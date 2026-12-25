@@ -8,7 +8,7 @@ namespace Rml {
 
 class AccessibleElementTabSet : public AccessibleElementAdapter<ElementTabSet> {
 public:
-	RMLUI_RTTI_DefineWithParent(AccessibleElementTabSet, AccessibleElementAdapter<ElementTabSet>)
+	RMLUI_RTTI_DeclareWithParent(AccessibleElementTabSet, AccessibleElementAdapter<ElementTabSet>)
 
 	using AccessibleElementAdapter<ElementTabSet>::AccessibleElementAdapter;
 

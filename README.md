@@ -119,6 +119,12 @@ document instancer must derive its document from that class. Inaccessible docume
 Likewise, to provide accessibility information, each native RmlUi element is subclassed with the help of `AccessibleElementAdapter`. The bridge automatically installs instancers for the core 
 RmlUi elements to provide accessible subclasses. All accessible elements must derive from a template specialisation of this class.
 
+For a custom element used with `rmlui_dynamic_cast`, put
+`RMLUI_RTTI_DeclareWithParent(MyElement, Rml::AccessibleElement)` in the public
+section of the class, substituting its direct base class as appropriate. Put
+`RMLUI_RTTI_Define(MyElement)` once in a source file, outside the class.
+See the [example's custom controls](examples/accessibility/application.cpp).
+
 ## Authoring Documents
 
 All standard RmlUi elements should work out of the box, as long as you did not override their instancers. Set `data-a11y-presentation="application"` on `<body>` for a more native application 
@@ -148,8 +154,8 @@ cmake --build --preset debug
 ./build/debug/rmlui_accessibility_example
 ```
 
-Use the `release` preset for an optimized build. [CPM.cmake][cpm] prefers compatible system packages and otherwise downloads pinned versions of RmlUi and AccessKit if you do not already have 
-them.
+Use the `release` preset for an optimized build. [CPM.cmake][cpm] prefers compatible system packages and otherwise downloads pinned versions of RmlUi and AccessKit.
+The bundled example backend matches the [RmlUi 6.4 development snapshot](https://github.com/mikke89/RmlUi/commit/c77e89e5b3e82f9eba7586b53787645da3493916) pinned in CMake.
 
 When this repository is the top-level project, it also builds the SDL3/SDL_gpu example by default, downloading SDL3, SDL3_image and FreeType as needed. Set 
 `RMLUI_ACCESSIBILITY_BUILD_EXAMPLE=OFF` to build only the host-independent plugin. The example backend is available as `RmlUi::AccessibilitySDLBackend`; it is not part of the plugin

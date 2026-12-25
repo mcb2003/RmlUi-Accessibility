@@ -11,7 +11,7 @@ namespace Rml {
 
 class AccessibleElementImage : public AccessibleElementAdapter<ElementImage> {
 public:
-	RMLUI_RTTI_DefineWithParent(AccessibleElementImage, AccessibleElementAdapter<ElementImage>)
+	RMLUI_RTTI_DeclareWithParent(AccessibleElementImage, AccessibleElementAdapter<ElementImage>)
 
 	using AccessibleElementAdapter<ElementImage>::AccessibleElementAdapter;
 

@@ -31,7 +31,7 @@ class AccessibleElementAdapter : public ElementType {
 	static_assert(std::is_base_of_v<Element, ElementType>);
 
 public:
-	RMLUI_RTTI_DefineWithParent(AccessibleElementAdapter<ElementType>, ElementType)
+	RMLUI_RTTI_DeclareWithParent(AccessibleElementAdapter<ElementType>, ElementType)
 
 	explicit AccessibleElementAdapter(const String& element_tag) :
 		ElementType(element_tag), accessibility_state(*this)
@@ -196,5 +196,26 @@ protected:
 
 	ElementAccessibilityState accessibility_state;
 };
+
+// RMLUI_RTTI_Define only supports non-template classes. Each specialization
+// needs its own identifier and must retain its parent's cast chain.
+template <typename ElementType>
+ClassId AccessibleElementAdapter<ElementType>::GetStaticClassIdentifier()
+{
+	static int id;
+	return &id;
+}
+
+template <typename ElementType>
+ClassId AccessibleElementAdapter<ElementType>::GetClassIdentifier() const
+{
+	return GetStaticClassIdentifier();
+}
+
+template <typename ElementType>
+bool AccessibleElementAdapter<ElementType>::IsClass(ClassId type_identifier) const
+{
+	return type_identifier == GetStaticClassIdentifier() || RttiParentClassType::IsClass(type_identifier);
+}
 
 } // namespace Rml

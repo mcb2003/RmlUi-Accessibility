@@ -13,6 +13,8 @@
 
 namespace Rml {
 
+RMLUI_RTTI_Define(AccessibleElementImage)
+
 void AccessibleElementImage::OnAttributeChange(const ElementAttributes& changed_attributes)
 {
 	AccessibleElementAdapter::OnAttributeChange(changed_attributes);
