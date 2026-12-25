@@ -15,8 +15,6 @@ import time
 
 SKIP = 77
 INSIDE_SESSION = "--inside-session"
-BUS_LAUNCHER = Path("/usr/libexec/at-spi-bus-launcher")
-REGISTRY = Path("/usr/libexec/at-spi2-registryd")
 
 
 def skip(reason: str) -> int:
@@ -150,9 +148,8 @@ def run_inside_session(binary: str) -> int:
         "SDL_GPU_DRIVER": "vulkan",
         "RMLUI_ACCESSIBILITY_TEST_BINARY": str(Path(binary).resolve()),
     })
-    lavapipe = Path("/usr/share/vulkan/icd.d/lvp_icd.json")
-    if lavapipe.exists():
-        environment["VK_DRIVER_FILES"] = str(lavapipe)
+    if lavapipe := environment.get("RMLUI_ACCESSIBILITY_LAVAPIPE"):
+        environment["VK_DRIVER_FILES"] = lavapipe
 
     processes: list[subprocess.Popen[bytes]] = []
     try:
@@ -160,7 +157,7 @@ def run_inside_session(binary: str) -> int:
         processes.append(xvfb)
 
         launcher = subprocess.Popen(
-            [str(BUS_LAUNCHER), "--launch-immediately", "--a11y=1", "--screen-reader=0"],
+            ["at-spi-bus-launcher", "--launch-immediately"],
             env=environment,
             start_new_session=True,
         )
@@ -169,8 +166,21 @@ def run_inside_session(binary: str) -> int:
         if address is None:
             raise RuntimeError("Could not obtain the private AT-SPI bus address")
         environment["AT_SPI_BUS_ADDRESS"] = address
+        # AccessKit watches IsEnabled. Recent launchers reject the old
+        # --a11y switch even though they still advertise it in their usage.
+        subprocess.run(
+            [
+                "gdbus", "call", "--session",
+                "--dest", "org.a11y.Bus",
+                "--object-path", "/org/a11y/bus",
+                "--method", "org.freedesktop.DBus.Properties.Set",
+                "org.a11y.Status", "IsEnabled", "<true>",
+            ],
+            env=environment,
+            check=True,
+        )
 
-        registry = subprocess.Popen([str(REGISTRY)], env=environment, start_new_session=True)
+        registry = subprocess.Popen(["at-spi2-registryd"], env=environment, start_new_session=True)
         processes.append(registry)
         if not wait_for_bus_name("org.a11y.atspi.Registry", address):
             raise RuntimeError("The AT-SPI registry did not start")
@@ -197,12 +207,9 @@ def main() -> int:
         print(f"Usage: {sys.argv[0]} <rmlui-accessibility-example>", file=sys.stderr)
         return 2
 
-    for command in ("Xvfb", "dbus-run-session", "gdbus"):
+    for command in ("Xvfb", "dbus-run-session", "gdbus", "at-spi-bus-launcher", "at-spi2-registryd"):
         if shutil.which(command) is None:
-            return skip(f"{command} is not installed")
-    for executable in (BUS_LAUNCHER, REGISTRY):
-        if not executable.exists():
-            return skip(f"{executable} is not installed")
+            return skip(f"{command} is not on PATH")
 
     sandbox = Path(tempfile.mkdtemp(prefix="rmlui-accessibility-"))
     runtime_directory = sandbox / "runtime"

@@ -138,6 +138,10 @@ If you'd like to help to document this project, [I'd love a PR][pr]!
 
 ## Build
 
+On NixOS, run `nix develop` from the repository root first. The flake provides
+the build tools, SDL3, and the dependencies for both isolated Linux test suites.
+CMake and Cargo fetch the remaining sources on the first build.
+
 ```sh
 cmake --preset debug
 cmake --build --preset debug
@@ -163,6 +167,12 @@ On Linux:
 ```sh
 ctest --preset debug
 ```
+
+Outside the Nix development shell, put `Xvfb`, `dbus-run-session`, `gdbus`,
+`at-spi-bus-launcher` and `at-spi2-registryd` on `PATH`. The last two often
+live in a `libexec` directory. The test interpreter needs pytest, PyGObject
+and the AT-SPI and GDK 3 typelibs. Set `RMLUI_ACCESSIBILITY_LAVAPIPE` to
+Mesa's Lavapipe ICD manifest to select software Vulkan for the tests.
 
 The integration harness starts private Xvfb, D-Bus and AT-SPI services so it does not interfere with your desktop session. The AT-SPI suite checks the observable tree, actions, focus, 
 relations, values, text, selection, document lifecycle, visibility and stacking. The separate Orca suite validates speech and keyboard interaction when Orca and its Python modules are 

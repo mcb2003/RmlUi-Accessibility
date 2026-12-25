@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -151,9 +152,10 @@ def wait_for_speech(log_path: Path, expected: str, after: int = 0) -> None:
 
 
 def test_orca_presents_accessibility_updates(tmp_path: Path) -> None:
-    orca_binary = shutil.which("orca")
-    if orca_binary is None:
+    if shutil.which("orca") is None:
         pytest.skip("Orca is not installed")
+    if importlib.util.find_spec("orca") is None:
+        pytest.skip("The installed Orca does not expose its Python modules")
 
     app = subprocess.Popen([os.environ["RMLUI_ACCESSIBILITY_TEST_BINARY"]])
     orca: subprocess.Popen[bytes] | None = None
@@ -171,18 +173,12 @@ def test_orca_presents_accessibility_updates(tmp_path: Path) -> None:
             path = tmp_path / directory
             path.mkdir()
             environment[variable] = str(path)
-        orca_prefix = Path(orca_binary).parent.parent
-        orca_modules = orca_prefix / "lib/python3/dist-packages"
-        if not (orca_modules / "orca").is_dir():
-            pytest.skip("The installed Orca does not expose its Python modules")
         environment.update({
             "BRLAPI_HOST": "127.0.0.1:9999",
             "GDK_BACKEND": "x11",
             "GSETTINGS_BACKEND": "memory",
             "ORCA_TEST_RPC_SECRET": secrets.token_hex(32),
             "ORCA_TEST_SPEECH_SERVER_FACTORY": "orca_dummy_speech",
-            "PYTHONPATH": os.pathsep.join((str(Path(__file__).parent), str(orca_modules))),
-            "XDG_DATA_DIRS": f"{orca_prefix / 'share'}:/usr/share",
         })
 
         # Start Orca's main module directly. Its CLI rejects any second Orca
